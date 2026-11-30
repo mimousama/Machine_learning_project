@@ -1,146 +1,149 @@
-# Age and Income Analysis – Machine Learning Project
-
-**Course:** I&C SCI_X427.09 – Introduction to Machine Learning  
-**Semester:** Fall 2026  
-**Dataset:** AgeIncome_PRJ.csv  
-**Algorithm:** K-Means Clustering  
-**Machine Learning Type:** Unsupervised Learning
+# Age and Income Clustering Using K-Means
 
 ## 1. Project Description
 
-The goal of this project is to analyze the AgeIncome_PRJ.csv dataset using the K-Means Clustering algorithm.
+This project uses the **K-Means clustering algorithm** to group individuals based on two characteristics:
 
-K-Means is an unsupervised machine learning algorithm. It groups data into clusters based on similarities between observations.
+- Age
+- Income
 
-In this project, we use age and income to identify different groups of people with similar characteristics.
+The objective is to identify groups of individuals with similar age and income profiles using unsupervised machine learning.
 
-## 2. Project Objectives
+## 2. Dataset
 
-The main objectives are:
+The dataset is named `AgeIncome.csv`.
 
-- Explore and understand the dataset.
-- Clean and prepare the data.
-- Handle missing values and duplicate records.
-- Apply feature scaling.
-- Implement the K-Means algorithm.
-- Find the optimal number of clusters.
-- Evaluate the model using the Silhouette Score.
-- Compare the results using K = 3 and the optimal K.
-- Visualize and interpret the results.
+It contains 30 observations and two numerical variables:
+
+| Variable | Description |
+|---|---|
+| Age | Age of each individual |
+| Income | Income of each individual |
 
 ## 3. Technologies and Libraries
 
-This project uses Python and the following libraries:
+The project uses Python and the following libraries:
 
-- **Pandas:** Data manipulation and analysis.
-- **NumPy:** Numerical calculations.
+- **Pandas:** Data loading and manipulation.
+- **NumPy:** Numerical operations.
 - **Matplotlib:** Data visualization.
-- **Seaborn:** Statistical visualizations.
-- **Scikit-learn:** Machine learning algorithms and evaluation.
+- **Seaborn:** Statistical visualization.
+- **Scikit-learn:** K-Means clustering, StandardScaler and silhouette score.
 
-## 4. Data Preprocessing
+## 4. Project Steps
 
-Before applying K-Means, we perform several preprocessing steps:
+### Step 1: Data Exploration
+- Load the dataset.
+- Display the first rows.
+- Check data types.
+- Identify missing values and duplicates.
+- Calculate descriptive statistics.
 
-1. Load the dataset.
-2. Explore the data structure.
-3. Check for missing values.
-4. Remove duplicate records if necessary.
-5. Select relevant numerical features.
-6. Handle missing values if needed.
-7. Apply StandardScaler to scale the features.
+### Step 2: Data Cleaning
+- Convert Age and Income into numerical values.
+- Replace missing values with the median.
+- Remove duplicate observations.
 
-Feature scaling is important because K-Means uses Euclidean distance to group similar observations.
+### Step 3: Data Visualization
+Create visualizations to understand the dataset:
+- Age distribution.
+- Income distribution.
+- Relationship between Age and Income.
 
-## 5. K-Means Clustering
+### Step 4: Data Standardization
+Use `StandardScaler` to standardize Age and Income.
 
-We first apply K-Means with K = 3.
+This step ensures that both variables contribute fairly to the clustering process.
 
-Each observation is assigned to a cluster based on its similarity to the cluster centers.
+### Step 5: K-Means Clustering with K=3
+Apply K-Means with three clusters.
 
-We then use two methods to find the optimal number of clusters:
+Analyze:
+- Number of individuals in each cluster.
+- Average age and income per cluster.
+- Cluster distribution using a scatter plot.
 
-- **Elbow Method:** Helps identify the appropriate number of clusters by examining the inertia.
-- **Silhouette Score:** Measures how well the observations fit within their assigned clusters.
+### Step 6: Finding the Best Number of Clusters
+Test different values of K, from 2 to 9.
 
-## 6. Model Evaluation
+Use two evaluation methods:
+- **Elbow Method:** Evaluates the inertia to identify a suitable number of clusters.
+- **Silhouette Score:** Measures how well-separated the clusters are.
 
-We evaluate the clustering results using:
+The best K is selected based on the highest silhouette score.
 
-- Inertia (WCSS).
-- Silhouette Coefficient.
-- Cluster sizes.
-- Cluster centers.
+### Step 7: Final Clustering
+The best number of clusters identified by the silhouette score is:
 
-We also compare the results obtained with K = 3 and the optimal number of clusters.
+**K = 6**
 
-Since K-Means is an unsupervised learning algorithm, accuracy and confusion matrix are not directly applicable without actual reference labels.
+The final model assigns each individual to one of six clusters.
 
-## 7. Project Structure
+## 5. Results
 
-The project contains the following files:
+### K-Means with K=3
 
-```text
-AgeIncome_ML_Project/
-│
-├── AgeIncome_PRJ.csv
-├── main.py
-│
-├── AgeIncome_Project_Results/
-│   ├── clustered_data.csv
-│   ├── cluster_statistics.csv
-│   ├── elbow_method.png
-│   ├── silhouette_score.png
-│   ├── cluster_visualization.png
-│   └── project_summary.txt
-│
-└── README.md
-```
+| Cluster | Average Age | Average Income | Individuals |
+|---|---:|---:|---:|
+| 0 | 57.88 | 47,729.13 | 8 |
+| 1 | 32.58 | 20,363.58 | 12 |
+| 2 | 52.50 | 21,416.10 | 10 |
 
-## 8. Installation
+### K-Means with Best K=6
 
-Install the required Python libraries using:
+| Cluster | Average Age | Average Income | Individuals |
+|---|---:|---:|---:|
+| 0 | 57.40 | 25,399.40 | 5 |
+| 1 | 62.50 | 55,866.50 | 4 |
+| 2 | 23.50 | 14,357.75 | 4 |
+| 3 | 37.13 | 23,366.50 | 8 |
+| 4 | 53.25 | 39,591.75 | 4 |
+| 5 | 47.60 | 17,432.80 | 5 |
+
+**Best Silhouette Score:** 0.5228
+
+The score indicates a reasonably good separation between the clusters, although the grouping is not perfect.
+
+## 6. Output File
+
+The final results are saved in:
+
+`AgeIncome_Cluster_Results.csv`
+
+This CSV file contains:
+- Original Age values.
+- Original Income values.
+- `Cluster_K3`: Cluster assignments using K=3.
+- `Cluster_BestK`: Cluster assignments using K=6.
+
+The file can be opened using Excel or imported into another Python project for further analysis.
+
+## 7. How to Run the Project
+
+1. Install Python.
+2. Install the required libraries:
 
 ```bash
 pip install pandas numpy matplotlib seaborn scikit-learn
 ```
 
-## 9. How to Run the Project
-
-1. Download or clone the project.
-2. Make sure the CSV dataset is in the correct folder.
-3. Open the project in VS Code or Jupyter Notebook.
-4. Install the required libraries.
-5. Run the Python script:
+3. Place `AgeIncome.csv` in the project directory.
+4. Run the Python script:
 
 ```bash
-python main.py
+python clustering.py
 ```
 
-6. Check the `AgeIncome_Project_Results` folder to view the generated results and graphs.
+5. Check the generated file:
 
-## 10. Expected Results
+`AgeIncome_Cluster_Results.csv`
 
-At the end of the project, we expect to:
+## 8. Conclusion
 
-- Identify groups of people with similar ages and incomes.
-- Determine an appropriate number of clusters.
-- Understand the characteristics of each cluster.
-- Compare different clustering configurations.
-- Discover useful patterns in the dataset.
+This project demonstrates how K-Means clustering can identify groups of individuals based on age and income.
 
-## 11. Conclusion
+The analysis tested different numbers of clusters and selected K=6 based on the highest silhouette score (0.5228).
 
-This project demonstrates how K-Means Clustering can be used to analyze age and income data.
+Since the dataset contains only 30 observations, the results should be interpreted as exploratory rather than definitive.
 
-By applying data preprocessing, clustering, and evaluation techniques, we can discover groups of people with similar characteristics.
-
-The results help us better understand the dataset and demonstrate the practical application of unsupervised machine learning.
-
----
-
-**Project developed for I&C SCI_X427.09 – Introduction to Machine Learning.**
-
-**Group Members:**
-- Student 1: Chen Lana
-- Student 2: Nguyen Minh-Lam
+The project provides a practical example of unsupervised machine learning and customer segmentation.
