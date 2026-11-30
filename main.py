@@ -1,6 +1,3 @@
-# Introduction to Machine Learning - Age and Income project
-
-
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -9,10 +6,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 
-# --------------------------------------------------
 # 1. LOAD THE DATA
-# --------------------------------------------------
-
 data = pd.read_csv("AgeIncome.csv")
 
 print("First five rows:")
@@ -30,13 +24,9 @@ print("\nBasic statistics:")
 print(data.describe())
 
 
-# --------------------------------------------------
+
+
 # 2. SELECT THE FEATURES
-# --------------------------------------------------
-
-# This project uses Age and Income.
-# If your CSV uses different column names, change these two names.
-
 age_column = "Age"
 income_column = "Income"
 
@@ -49,10 +39,9 @@ data[age_column] = pd.to_numeric(data[age_column], errors="coerce")
 data[income_column] = pd.to_numeric(data[income_column], errors="coerce")
 
 
-# --------------------------------------------------
-# 3. CLEAN THE DATA
-# --------------------------------------------------
 
+
+# 3. CLEAN THE DATA
 # Replace missing values with the median of each column.
 data[age_column] = data[age_column].fillna(data[age_column].median())
 data[income_column] = data[income_column].fillna(data[income_column].median())
@@ -67,10 +56,8 @@ print("\nMissing values after cleaning:")
 print(data.isnull().sum())
 
 
-# --------------------------------------------------
-# 4. EXPLORE THE DATA WITH GRAPHS
-# --------------------------------------------------
 
+# 4. EXPLORE THE DATA WITH GRAPHS
 plt.figure(figsize=(6, 4))
 plt.hist(data[age_column], bins=10, edgecolor="black")
 plt.title("Age distribution")
@@ -96,10 +83,9 @@ plt.tight_layout()
 plt.show()
 
 
-# --------------------------------------------------
-# 5. PREPARE THE DATA FOR K-MEANS
-# --------------------------------------------------
 
+
+# 5. PREPARE THE DATA FOR K-MEANS
 # Age and Income use different scales.
 # StandardScaler puts them on a comparable scale.
 
@@ -107,10 +93,7 @@ scaler = StandardScaler()
 scaled_data = scaler.fit_transform(data)
 
 
-# --------------------------------------------------
 # 6. CREATE THE FIRST K-MEANS MODEL (K = 3)
-# --------------------------------------------------
-
 kmeans_3 = KMeans(n_clusters=3, random_state=42, n_init=10)
 kmeans_3.fit(scaled_data)
 
@@ -139,10 +122,8 @@ plt.tight_layout()
 plt.show()
 
 
-# --------------------------------------------------
-# 7. FIND A GOOD NUMBER OF CLUSTERS
-# --------------------------------------------------
 
+# 7. FIND A GOOD NUMBER OF CLUSTERS
 # We test different values of K.
 # Inertia is used for the Elbow Method.
 # Silhouette Score measures how well separated the clusters are.
@@ -190,10 +171,8 @@ print("\nBest K according to the Silhouette Score:", best_k)
 print("Best Silhouette Score:", max(silhouette_values))
 
 
-# --------------------------------------------------
-# 8. COMPARE K=3 WITH THE SUGGESTED K
-# --------------------------------------------------
 
+# 8. COMPARE K=3 WITH THE SUGGESTED K
 best_model = KMeans(n_clusters=best_k, random_state=42, n_init=10)
 best_labels = best_model.fit_predict(scaled_data)
 
@@ -212,22 +191,8 @@ print("\nCluster sizes for the suggested K:")
 print(data["Cluster_BestK"].value_counts().sort_index())
 
 
-# --------------------------------------------------
-# 9. SAVE THE RESULTS
-# --------------------------------------------------
 
+# 9. SAVE THE RESULTS
 data.to_csv("AgeIncome_Cluster_Results.csv", index=False)
 
 print("\nThe results were saved in AgeIncome_Cluster_Results.csv")
-
-
-# --------------------------------------------------
-# 10. PROJECT CONCLUSION
-# --------------------------------------------------
-
-# K-Means is an unsupervised learning algorithm.
-# We do not have a target column, so we do not use a train/test split.
-# The model groups people according to similarities in Age and Income.
-# We compare K=3 with the K suggested by the Silhouette Score.
-# Accuracy and a confusion matrix are not appropriate because there are
-# no known correct cluster labels in this dataset.
