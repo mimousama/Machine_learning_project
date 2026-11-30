@@ -141,6 +141,10 @@ for k in k_values:
     inertia_values.append(model.inertia_)
     silhouette_values.append(silhouette_score(scaled_data, labels))
 
+print("\nK, inertia, silhouette:")
+for k, i, s in zip(k_values, inertia_values, silhouette_values):
+    print(k, round(i, 2), round(s, 3))
+
 
 # Elbow graph
 plt.figure(figsize=(6, 4))
